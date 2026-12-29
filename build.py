@@ -4,17 +4,17 @@ R=pathlib.Path(__file__).resolve().parent;OUT=R/'site'
 TEMA='espacial' if 'espacial' in sys.argv else 'classico'
 SITE='https://syllvvie.github.io/destroy-planets-wiki/'
 REPO='https://github.com/Syllvvie/destroy-planets-wiki'
-P=[('guia','index','Começo','Start here'),('tier','tier-lists','Tier lists','Tier lists'),('poderes','poderes','Poderes','Powers'),('traits','traits','Traits','Traits'),('bosses','bosses','Bosses','Bosses'),('eventos','eventos','Eventos e códigos','Events and codes'),('equip','equipamento','Equipamento e upgrades','Gear and upgrades'),('progresso','treino','Treino e rebirth','Training and rebirth'),('conquistas','conquistas','Conquistas e quests','Achievements and quests'),('planetas','planetas','Planetas e Reactor','Planets and Reactor'),('loja','loja','Loja','Shop'),('sufixos','sufixos','Sufixos','Suffixes')]
+P=[('guia','index','Começo','Start here'),('tier','tier-lists','Tier lists','Tier lists'),('ferramentas','ferramentas','Ferramentas','Tools'),('poderes','poderes','Poderes','Powers'),('traits','traits','Traits','Traits'),('bosses','bosses','Bosses','Bosses'),('eventos','eventos','Eventos e códigos','Events and codes'),('equip','equipamento','Equipamento e upgrades','Gear and upgrades'),('progresso','treino','Treino e rebirth','Training and rebirth'),('conquistas','conquistas','Conquistas e quests','Achievements and quests'),('planetas','planetas','Planetas e Reactor','Planets and Reactor'),('loja','loja','Loja','Shop'),('sufixos','sufixos','Sufixos','Suffixes')]
 COR={'#c02000':'#ff7a6b','#8a7400':'#ffd84a','#1f7a1f':'#79e079','#007f86':'#55dde2','#c4105a':'#ff7db5','#b36b00':'#ffb04a','#7a20c0':'#c99aff','#0060c0':'#7ab8ff'}
 RAR=[('Transcendent','#c02000'),('Divine','#8a7400'),('Planetary','#1f7a1f'),('Celestial','#007f86'),('Mythic','#c4105a'),('Legendary','#b36b00'),('Epic','#7a20c0'),('Rare','#0060c0')]
 T={'pt':dict(lang='pt-BR',of='Wiki oficial',tit='Destroy Planets for Powers Wiki',up='Voltar ao topo',menu='Páginas',erro='Reportar erro',rod='Wiki oficial, criada por 0sylv1e. O jogo e suas imagens pertencem à Busted Bricks Studios. Os valores podem mudar a cada atualização.',at='Dados de 28/12/2026.',ok='Entendi',q='Ainda não confirmado',
  h='Do Mercury ao fim do universo',sub='Poderes, planetas, bosses e códigos do jogo, em tabelas para comparar.',bus='Buscar poder, planeta, trait, boss…',go='Buscar',nada='Nada encontrado. Tente o nome em inglês, como aparece no jogo.',pag='Páginas da wiki',com='Por onde começar',cod='Códigos',codl='Ver todos os códigos',raid='Próximos eventos',ev='Evento',em='Começa em',**{'as':'Horário (no seu relógio)'},agora='Agora! Acaba em',vida='Planetas da primeira galáxia e a vida de cada um',
  f='Filtrar por nome ou como pegar',n='# poderes',z='Nenhum poder combina com esses filtros. Desmarque uma raridade ou limpe a busca.',
- ),
+ dano='Dano teórico: calculado com o dano e a recarga de cada golpe nos arquivos do jogo.'),
 'en':dict(lang='en',of='Official Wiki',tit='Destroy Planets for Powers Wiki',up='Back to top',menu='Pages',erro='Report an error',rod='Official wiki, created by 0sylv1e. The game and its images belong to Busted Bricks Studios. Values can change with any update.',at='Data from December 28, 2026.',ok='Got it',q='Not confirmed yet',
  h='From Mercury to the end of the universe',sub='Powers, planets, bosses and codes, in tables you can compare.',bus='Search a power, planet, trait, boss…',go='Search',nada='Nothing found. Try the name exactly as it appears in the game.',pag='Wiki pages',com='Where to start',cod='Codes',codl='See all codes',raid='Next events',ev='Event',em='Starts in',**{'as':'Time (on your clock)'},agora='Live now! Ends in',vida='Planets of the first galaxy and the health of each one',
  f='Filter by name or how to get it',n='# powers',z='No power matches these filters. Clear a rarity or the search box.',
- )}
+ dano='Theoretical damage: worked out from each move\'s damage and cooldown in the game files.')}
 def social(tit,sub,cam):return f'<meta property="og:type" content="website"><meta property="og:site_name" content="Destroy Planets for Powers Wiki"><meta property="og:title" content="{tit}"><meta property="og:description" content="{sub}"><meta property="og:url" content="{SITE}{cam}"><meta property="og:image" content="{SITE}assets/capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2a5a9c">'
 # versão no endereço: quando o arquivo muda, o navegador baixa o novo na hora
 def ver(x):return '?v='+hashlib.sha1(x).hexdigest()[:8]
@@ -37,6 +37,7 @@ def marcar(a,s,t):
         s,n=re.subn(rx,lambda m:m[1]+duv(t,k)+m[2],s);assert n,(a,rx)
     if a=='tier':
         s=re.sub(r'<span class="chip">(<img[^>]*>)([^<]+?)( ?<)',lambda m:f'<span class="chip">{m[1]}<a href="poderes.html#{slug(m[2])}">{m[2]}</a>{m[3]}' if m[2] in NOMES else m[0],s)
+    if a=='ferramentas':h(r'(<h3[^>]*>[^<]*)(</h3>)','dano')
     if a=='eventos':s=s.replace('</h2>','</h2>'+agenda(t),1)
     return s
 def poderes(s,t):
@@ -68,7 +69,7 @@ def inicio(l,t):
 def indice(l):
     o=[];v=set()
     for a,b,pt,en in P:
-        if a in('guia','tier'):continue
+        if a in('guia','ferramentas','tier'):continue
         nome=pt if l=='pt' else en
         for tb in re.findall(r'<tbody>(.*?)</tbody>',ler(l,a),re.S):
             for r in re.findall(r'<tr><td[^>]*>(.*?)</td>',tb,re.S):
