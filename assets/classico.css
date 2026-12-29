@@ -45,3 +45,6 @@ nav a[aria-current]{background:#fff;border-style:inset;color:#c00000}.sistema{di
 @media(max-width:600px){.filtros button{padding:8px 9px}.duvida{width:24px;height:24px;line-height:22px}.busca input{flex:1;font-size:16px}nav a{padding:9px 10px}
 .tpoder thead{display:none}.tpoder tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;border-bottom:1px solid #888}.tpoder tbody tr td{border:0;padding:0}.tpoder td:nth-child(3),.tpoder td:nth-child(4),.tpoder td:nth-child(7){display:none}.tpoder td:nth-child(2){order:3}.tpoder td:nth-child(5){font-size:16px}.tpoder td:nth-child(6){order:4;grid-column:1/-1;font-size:12px}}
 .agenda b{font-variant-numeric:tabular-nums}.agenda th{cursor:default}tbody tr.agora{background:#c8f0c0}
+/* destaque do evento na página inicial */
+.caixa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 12px;border:1px solid #888;background:#ffffcc}.caixa>div:last-child{flex:1 1 260px}.caixa p{margin:4px 0}.caixa .ate,.caixa .ciclo{color:#c00000;font-size:15px}
+.lados{display:flex;align-items:center;gap:12px}.lados a{display:flex;flex-direction:column;align-items:center;min-width:96px;text-align:center;color:#00309c;font-weight:bold}.lados span{font-size:12px;font-weight:normal}.lados b{display:block;white-space:nowrap;font-size:14px}.lados i{font:bold 16px Verdana;color:#1d3f6e}

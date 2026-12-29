@@ -32,5 +32,8 @@ const ag=$$('.agenda');if(ag.length){const mm=s=>String(Math.floor(s/60)).padSta
    r.classList.toggle('agora',on);r.cells[1].textContent='';const b=document.createElement('b');b.textContent=(on?T.dataset.agora+' ':'')+mm(f);r.cells[1].append(b);
    r.cells[2].textContent=new Date(ini*1000).toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'});return[on?-1:f,r]}).sort((a,b)=>a[0]-b[0]);
    if(R.some(([,r],i)=>B.rows[i]!==r))B.append(...R.map(x=>x[1]))})};t();setInterval(t,1000)}
+// evento com data de fim
+$$('.ciclo').forEach(b=>{const t=()=>{const p=((Math.floor(Date.now()/1000)-b.dataset.min*60)%1800+1800)%1800,f=1800-p;b.textContent=p<+b.dataset.dura?b.dataset.z:b.dataset.f+String(Math.floor(f/60)).padStart(2,'0')+':'+String(f%60).padStart(2,'0')};t();setInterval(t,1000)});
+$$('.ate').forEach(b=>{const cx=b.closest('.evento'),t=()=>{const f=b.dataset.fim-Math.floor(Date.now()/1000),d=Math.floor(f/86400),h=Math.floor(f%86400/3600),m=Math.floor(f%3600/60);if(cx)cx.hidden=f<=0;b.textContent=f<=0?b.dataset.z:b.dataset.f+(d?d+'d '+h+'h':h+'h '+m+'min')};t();setInterval(t,30000)});
 document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if(l)try{localStorage.lang=l.dataset.lang}catch{}});
 })();
